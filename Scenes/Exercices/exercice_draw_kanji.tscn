@@ -4,15 +4,8 @@
 [ext_resource type="Script" uid="uid://18rscurfknw4" path="res://Scenes/Exercices/exercice_draw_kanji.gd" id="2_57ov8"]
 [ext_resource type="Texture2D" uid="uid://yqrlmlami6hp" path="res://Sprites/Icons/Icon_Arrow_Down.png" id="3_22ln0"]
 [ext_resource type="PackedScene" uid="uid://dmmm3p7kqvux0" path="res://Scenes/UIComponents/drawing_board.tscn" id="3_hu7cb"]
-[ext_resource type="Shader" uid="uid://8c7adryp5v3v" path="res://Scenes/kanji_viewing.gdshader" id="3_unviv"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_utl3s"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_hu7cb"]
-shader = ExtResource("3_unviv")
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_unviv"]
-viewport_path = NodePath("SubViewportContainer/Viewport_Answer")
 
 [node name="ExerciceDrawKanji" unique_id=1928140774 instance=ExtResource("1_utl3s")]
 script = ExtResource("2_57ov8")
@@ -42,7 +35,6 @@ gui_disable_input = true
 size = Vector2i(128, 128)
 size_2d_override = Vector2i(64, 64)
 size_2d_override_stretch = true
-render_target_clear_mode = 1
 render_target_update_mode = 4
 
 [node name="ColorRect" type="ColorRect" parent="SubViewportContainer/Viewport_Answer" index="0" unique_id=470418605]
@@ -53,7 +45,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
 
 [node name="Label_TargetKanji" type="Label" parent="SubViewportContainer/Viewport_Answer" index="1" unique_id=743564850]
 custom_minimum_size = Vector2(128, 128)
@@ -63,8 +54,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 64
-text = "鬱"
+text = "人"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -113,13 +105,6 @@ size_2d_override_stretch = true
 render_target_update_mode = 4
 
 [node name="DrawingBoard" parent="VBoxContainer/MarginContainer/Container_Drawing/Viewport_Drawing" index="0" unique_id=397725579 instance=ExtResource("3_hu7cb")]
-
-[node name="Texture_Answer" type="TextureRect" parent="VBoxContainer/MarginContainer" index="1" unique_id=1777619089]
-visible = false
-texture_filter = 1
-material = SubResource("ShaderMaterial_hu7cb")
-layout_mode = 2
-texture = SubResource("ViewportTexture_unviv")
 
 [node name="HSeparator3" type="HSeparator" parent="VBoxContainer" index="4" unique_id=1701115711]
 layout_mode = 2
