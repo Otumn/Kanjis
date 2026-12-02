@@ -34,6 +34,10 @@ func load_config():
 func on_ui_config_changed(_old:Variant, _new:Variant):
 	btn_save_settings.disabled = false
 
+
+func _on_btn_delete_save_button_down() -> void:
+	PopupLogic.pop_choice(PopupLogic.pop_type.WARNING, "Deleting save", "You are about to delete all your saved cards, are you sure?", SaveLogic.delete_data)
+
 func _on_btn_save_settings_button_down() -> void:
 	SaveLogic.save_config(create_config_file())
 	btn_save_settings.disabled = true

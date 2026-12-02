@@ -1,6 +1,7 @@
 extends BaseMenu
 
 @onready var exercices_parent: Control = $VBoxContainer/Container/ScrollContainer/MarginContainer/Content/ExercicesParent
+@onready var error_parent: VBoxContainer = $VBoxContainer/Container/ScrollContainer/MarginContainer/ErrorParent
 
 var exercices : Array[BaseExercice]
 var current_exercice : BaseExercice
@@ -19,11 +20,26 @@ func menu_deselected():
 	disconnect_exo()
 
 func display_new_exercice():
-	var excluded_exercices: Array[String] = SaveLogic.data.exercice_memory
+	error_parent.visible = false
 	var possible_exercices: Array[BaseExercice] = []
 	for e in exercices:
-		if !excluded_exercices.has(e.exercice_name):
-			possible_exercices.append(e)
+		if SaveLogic.data.exercice_memory.has(e.exercice_name):
+			continue
+		match e.type:
+			BaseExercice.ExerciceType.WORD_AND_KANJI:
+				if SaveLogic.data.get_total_number_cards() < 6 : 
+					continue 
+			BaseExercice.ExerciceType.WORD_ONLY:
+				if SaveLogic.data.get_total_number_words() < 6 : 
+					continue
+			BaseExercice.ExerciceType.KANJI_ONLY:
+				if SaveLogic.data.get_total_number_kanji() < 6 : 
+					continue
+		possible_exercices.append(e)
+	
+	if possible_exercices.is_empty():
+		error_parent.visible = true
+		return
 	
 	current_exercice = possible_exercices.pick_random()
 	
@@ -41,6 +57,8 @@ func _on_exo_failure():
 	display_new_exercice()
 
 func disconnect_exo():
+	if current_exercice == null:
+		return
 	SaveLogic.add_exercice(current_exercice.exercice_name)
 	SaveLogic.save_data()
 	current_exercice.on_exercice_success.disconnect(_on_exo_success)

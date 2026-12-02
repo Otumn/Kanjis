@@ -60,9 +60,14 @@ button_group = ExtResource("3_s1iiq")
 config_section = "Exercice"
 parameter_name = "use_only_kanji"
 
-[node name="Btn_save_settings" type="Button" parent="VBoxContainer/Container/ScrollContainer/MarginContainer/Content" parent_id_path=PackedInt32Array(2075891554) index="2" unique_id=992347385]
+[node name="Btn_delete_save" type="Button" parent="VBoxContainer/Container/ScrollContainer/MarginContainer/Content" parent_id_path=PackedInt32Array(2075891554) index="2" unique_id=1481528767]
+layout_mode = 2
+text = "Delete cards"
+
+[node name="Btn_save_settings" type="Button" parent="VBoxContainer/Container/ScrollContainer/MarginContainer/Content" parent_id_path=PackedInt32Array(2075891554) index="3" unique_id=992347385]
 layout_mode = 2
 disabled = true
 text = "Save settings"
 
+[connection signal="button_down" from="VBoxContainer/Container/ScrollContainer/MarginContainer/Content/Btn_delete_save" to="." method="_on_btn_delete_save_button_down"]
 [connection signal="button_down" from="VBoxContainer/Container/ScrollContainer/MarginContainer/Content/Btn_save_settings" to="." method="_on_btn_save_settings_button_down"]

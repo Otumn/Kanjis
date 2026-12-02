@@ -10,6 +10,7 @@
 [node name="ExerciceDrawKanji" unique_id=1928140774 instance=ExtResource("1_utl3s")]
 script = ExtResource("2_57ov8")
 exercice_name = "DrawKanji"
+type = 2
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." index="0" unique_id=282852706]
 texture_filter = 1

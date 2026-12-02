@@ -16,29 +16,52 @@ var need_word_list_update: bool = false
 var need_kanji_list_update: bool = false
 
 func get_new_card(exclude:Array[int] = [-1], only_not_trained:bool = true) -> int:
+	update_general_cards()
+	return get_relevant_card_among(general_elements, exclude, only_not_trained)
+
+func get_total_number_cards() -> int:
+	update_general_cards()
+	print(general_elements.size())
+	return general_elements.size()
+
+func get_new_word_card(exclude:Array[int] = [-1], only_not_trained:bool = true) -> int:
+	update_word_cards()
+	return get_relevant_card_among(word_elements, exclude, only_not_trained)
+
+func get_total_number_words() -> int:
+	update_word_cards()
+	return word_elements.size()
+
+func get_new_kanji_card(exclude:Array[int] = [-1], only_not_trained:bool = true) -> int:
+	update_kanji_cards()
+	return get_relevant_card_among(kanji_elements, exclude, only_not_trained)
+
+func get_total_number_kanji() -> int:
+	update_kanji_cards()
+	return kanji_elements.size()
+
+func update_general_cards():
 	if general_elements.is_empty() || need_general_list_update:
 		general_elements.clear()
 		for e in elements.size():
 			general_elements.append(e)
-	return get_relevant_card_among(general_elements, exclude, only_not_trained)
+		need_general_list_update = false
 
-func get_new_word_card(exclude:Array[int] = [-1], only_not_trained:bool = true) -> int:
+func update_word_cards():
 	if word_elements.is_empty() || need_word_list_update:
 		word_elements.clear()
 		for e in elements:
 			if e.is_word:
 				word_elements.append(e.id)
 		need_word_list_update = false
-	return get_relevant_card_among(word_elements, exclude, only_not_trained)
 
-func get_new_kanji_card(exclude:Array[int] = [-1], only_not_trained:bool = true) -> int:
+func update_kanji_cards():
 	if kanji_elements.is_empty() || need_kanji_list_update:
 		kanji_elements.clear()
 		for e in elements:
 			if !e.is_word:
 				kanji_elements.append(e.id)
 		need_kanji_list_update = false
-	return get_relevant_card_among(kanji_elements, exclude, only_not_trained)
 
 func get_relevant_card_among(cards:Array[int], exclude:Array[int] = [-1], only_not_trained:bool = true) -> int:
 	var date = Time.get_datetime_dict_from_system()

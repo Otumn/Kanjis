@@ -7,9 +7,40 @@
 [ext_resource type="PackedScene" uid="uid://dar3tifykpc7p" path="res://Scenes/Exercices/exercice_pick_right.tscn" id="4_keynk"]
 [ext_resource type="PackedScene" uid="uid://chro285tei7ke" path="res://Scenes/Exercices/exercice_time_attack.tscn" id="6_4hq6n"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8kg6k"]
+
 [node name="ExerciceMenu" unique_id=1009726842 instance=ExtResource("1_itqyw")]
 script = ExtResource("2_tcfre")
 title = "Exercice"
+
+[node name="ErrorParent" type="VBoxContainer" parent="VBoxContainer/Container/ScrollContainer/MarginContainer" parent_id_path=PackedInt32Array(1977631619) index="0" unique_id=162981216]
+visible = false
+layout_mode = 2
+
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer/Container/ScrollContainer/MarginContainer/ErrorParent" index="0" unique_id=1212932750]
+layout_mode = 2
+theme_override_constants/separation = 151
+theme_override_styles/separator = SubResource("StyleBoxEmpty_8kg6k")
+
+[node name="Label_ErrorTitle" type="Label" parent="VBoxContainer/Container/ScrollContainer/MarginContainer/ErrorParent" index="1" unique_id=1033753859]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "ERROR"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/Container/ScrollContainer/MarginContainer/ErrorParent" index="2" unique_id=239634006]
+layout_mode = 2
+theme_override_constants/separation = 25
+theme_override_styles/separator = SubResource("StyleBoxEmpty_8kg6k")
+
+[node name="Label_ErrorText" type="Label" parent="VBoxContainer/Container/ScrollContainer/MarginContainer/ErrorParent" index="3" unique_id=34947184]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "You don't have enough cards to properly practice with all exercices.
+Make sure you have at least 6 word cards and 6 kanji cards to enable all exercices"
+horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="ExercicesParent" type="Control" parent="VBoxContainer/Container/ScrollContainer/MarginContainer/Content" parent_id_path=PackedInt32Array(2075891554) index="0" unique_id=168125093]
 layout_mode = 2
