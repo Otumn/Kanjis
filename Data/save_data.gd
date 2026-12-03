@@ -21,7 +21,6 @@ func get_new_card(exclude:Array[int] = [-1], only_not_trained:bool = true) -> in
 
 func get_total_number_cards() -> int:
 	update_general_cards()
-	print(general_elements.size())
 	return general_elements.size()
 
 func get_new_word_card(exclude:Array[int] = [-1], only_not_trained:bool = true) -> int:
@@ -86,8 +85,13 @@ func get_relevant_card_among(cards:Array[int], exclude:Array[int] = [-1], only_n
 			days_diff = abs(elements[c].last_seen_day - day)
 			if days_diff > days_diff_limit: return c
 		
-		if possibles.size() < 5: possibles.append(c)
+		if possibles.size() < 5:
+			possibles.append(c)
+			if possibles.size() >= 5 :
+				return possibles.pick_random()
+		
 	if !possibles.is_empty():
 		return possibles.pick_random()
 	
+	print("No valid card found, picking a random one...")
 	return cards.pick_random()

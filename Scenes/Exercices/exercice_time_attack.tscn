@@ -13,6 +13,7 @@ normal_total_cycles = 3.0
 mastered_view_time = 0.5
 mastered_bait_numbers = 5.0
 mastered_total_cycles = 1.0
+exercice_name = "TimeAttack"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." index="0" unique_id=1848586266]
 layout_mode = 1

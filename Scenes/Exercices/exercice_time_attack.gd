@@ -21,6 +21,7 @@ var shown_cards:Array[int]
 func setup_exercice():
 	select_tested_card()
 	var card:ElementData = SaveLogic.data.elements[tested_card]
+	label_base_writing.text = card.base_writing
 	shown_cards.clear()
 	current_shown_index = -1
 	current_cycle = 0
@@ -38,12 +39,9 @@ func setup_exercice():
 				shown_cards.append(SaveLogic.data.get_new_kanji_card(excluded, false))
 			
 	shown_cards.insert((randi() % shown_cards.size()), tested_card)
-	print(str(tested_card))
-	print(str(shown_cards))
 	cycle_through_cards()
 
 func cycle_through_cards():
-	print("New view!")
 	current_shown_index += 1
 	if current_shown_index >= shown_cards.size():
 		current_cycle += 1 
@@ -51,11 +49,9 @@ func cycle_through_cards():
 			fail_exercice()
 			return
 		else:
-			print("New cycle!")
 			current_shown_index = 0
 	var displayed_card = SaveLogic.data.elements[shown_cards[current_shown_index]]
 	current_answer_index = shown_cards[current_shown_index]
-	print(str(current_answer_index))
 	label_clue.text = displayed_card.get_sorted_clue()
 	label_translation.text = displayed_card.translation
 	view_timer.start()

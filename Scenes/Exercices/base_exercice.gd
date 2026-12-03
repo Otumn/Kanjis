@@ -26,7 +26,7 @@ func setup_exercice():
 	on_exercice_setup.emit()
 
 func validate_exercice():
-	print(exercice_name + " was successfull")
+	print(exercice_name + " was successful")
 	SaveLogic.add_trained_card(tested_card)
 	update_tested_card_mastery(success_value)
 	was_a_success = true
@@ -46,11 +46,12 @@ func fail_exercice():
 func select_tested_card():
 	match type:
 		ExerciceType.WORD_AND_KANJI:
-			tested_card = SaveLogic.data.get_new_card()
+			tested_card = SaveLogic.data.get_new_card(SaveLogic.data.last_trained)
 		ExerciceType.WORD_ONLY:
-			tested_card = SaveLogic.data.get_new_word_card()
+			tested_card = SaveLogic.data.get_new_word_card(SaveLogic.data.last_trained)
 		ExerciceType.KANJI_ONLY:
-			tested_card = SaveLogic.data.get_new_kanji_card()
+			tested_card = SaveLogic.data.get_new_kanji_card(SaveLogic.data.last_trained)
+	print("Working on : " + str(tested_card))
 
 func update_tested_card_mastery(value:float):
 	SaveLogic.data.elements[tested_card].mastery = clampf(SaveLogic.data.elements[tested_card].mastery + value, 0, 1)
