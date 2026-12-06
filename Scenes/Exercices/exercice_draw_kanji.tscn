@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://18rscurfknw4" path="res://Scenes/Exercices/exercice_draw_kanji.gd" id="2_57ov8"]
 [ext_resource type="Texture2D" uid="uid://yqrlmlami6hp" path="res://Sprites/Icons/Icon_Arrow_Down.png" id="3_22ln0"]
 [ext_resource type="PackedScene" uid="uid://dmmm3p7kqvux0" path="res://Scenes/UIComponents/drawing_board.tscn" id="3_hu7cb"]
+[ext_resource type="Texture2D" uid="uid://cj071lsqjtbtx" path="res://Sprites/Icons/T_DrawingBoard.png" id="4_hu7cb"]
 [ext_resource type="Texture2D" uid="uid://dbjqh6pb06vl" path="res://answer.png" id="5_unviv"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_utl3s"]
@@ -113,6 +114,12 @@ render_target_update_mode = 4
 
 [node name="DrawingBoard" parent="VBoxContainer/MarginContainer/Container_Drawing/Viewport_Drawing" index="0" unique_id=397725579 instance=ExtResource("3_hu7cb")]
 
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer" index="1" unique_id=1346768404]
+texture_filter = 1
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_hu7cb")
+
 [node name="HSeparator3" type="HSeparator" parent="VBoxContainer" index="4" unique_id=1701115711]
 layout_mode = 2
 theme_override_constants/separation = 50
@@ -137,6 +144,16 @@ grow_vertical = 2
 texture = ExtResource("5_unviv")
 stretch_mode = 5
 
+[node name="TextureRect2" type="TextureRect" parent="ResultsParent/SuccessParent" parent_id_path=PackedInt32Array(504153790) index="2" unique_id=1156165417]
+texture_filter = 1
+layout_mode = 0
+offset_left = 6.0
+offset_top = 207.0
+offset_right = 480.0
+offset_bottom = 735.0
+mouse_filter = 2
+texture = ExtResource("4_hu7cb")
+
 [node name="Texture_ResultFailure" type="TextureRect" parent="ResultsParent/FailureParent" parent_id_path=PackedInt32Array(405398046) index="1" unique_id=381037237]
 layout_mode = 1
 anchors_preset = 15
@@ -146,5 +163,15 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_unviv")
 stretch_mode = 5
+
+[node name="TextureRect3" type="TextureRect" parent="ResultsParent/FailureParent" parent_id_path=PackedInt32Array(405398046) index="2" unique_id=2053479697]
+texture_filter = 1
+layout_mode = 0
+offset_left = 6.0
+offset_top = 207.0
+offset_right = 480.0
+offset_bottom = 735.0
+mouse_filter = 2
+texture = ExtResource("4_hu7cb")
 
 [connection signal="button_down" from="VBoxContainer/Btn_Validate" to="." method="_on_btn_validate_button_down"]

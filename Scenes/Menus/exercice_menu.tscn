@@ -51,10 +51,13 @@ layout_mode = 1
 
 [node name="Exercice_FindMissing" parent="VBoxContainer/Container/ScrollContainer/MarginContainer/Content/ExercicesParent" index="1" unique_id=214987248 instance=ExtResource("3_hdf6o")]
 layout_mode = 1
+used = false
 
 [node name="ExercicePickRight" parent="VBoxContainer/Container/ScrollContainer/MarginContainer/Content/ExercicesParent" index="2" unique_id=622201363 instance=ExtResource("4_keynk")]
 layout_mode = 1
+used = false
 
 [node name="ExerciceTimeAttack" parent="VBoxContainer/Container/ScrollContainer/MarginContainer/Content/ExercicesParent" index="3" unique_id=1212414789 instance=ExtResource("6_4hq6n")]
 layout_mode = 1
 normal_view_time = 1.5
+used = false
