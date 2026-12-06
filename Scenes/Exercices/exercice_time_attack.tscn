@@ -8,11 +8,11 @@
 [node name="ExerciceTimeAttack" unique_id=1928140774 instance=ExtResource("1_28gg5")]
 script = ExtResource("2_1olym")
 normal_view_time = 0.75
-normal_bait_number = 3.0
-normal_total_cycles = 3.0
+normal_bait_number = 3
+normal_total_cycles = 3
 mastered_view_time = 0.5
-mastered_bait_numbers = 5.0
-mastered_total_cycles = 1.0
+mastered_bait_numbers = 5
+mastered_total_cycles = 1
 exercice_name = "TimeAttack"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." index="0" unique_id=1848586266]
@@ -43,7 +43,7 @@ theme_override_styles/separator = SubResource("StyleBoxEmpty_28gg5")
 custom_minimum_size = Vector2(0, 540)
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Btn_Answer" index="0" unique_id=418875276]
+[node name="ShownCardParent" type="VBoxContainer" parent="VBoxContainer/Btn_Answer" index="0" unique_id=418875276]
 layout_mode = 1
 anchors_preset = 14
 anchor_top = 0.5
@@ -55,7 +55,7 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="Label_Clue" type="Label" parent="VBoxContainer/Btn_Answer/VBoxContainer" index="0" unique_id=1043359538]
+[node name="Label_Clue" type="Label" parent="VBoxContainer/Btn_Answer/ShownCardParent" index="0" unique_id=1043359538]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_font_sizes/font_size = 32
@@ -65,7 +65,37 @@ Onyomi"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label_Translation" type="Label" parent="VBoxContainer/Btn_Answer/VBoxContainer" index="1" unique_id=1267480672]
+[node name="Label_Translation" type="Label" parent="VBoxContainer/Btn_Answer/ShownCardParent" index="1" unique_id=1267480672]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 32
+text = "Translation"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnswerParent" type="VBoxContainer" parent="ResultsParent" parent_id_path=PackedInt32Array(1801847646) index="0" unique_id=212318914]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -192.0
+offset_bottom = 94.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label_AnswerDetails" type="Label" parent="ResultsParent/AnswerParent" index="0" unique_id=979447535]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 32
+text = "Kana
+Kunyomi
+Onyomi"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label_AnswerTranslation" type="Label" parent="ResultsParent/AnswerParent" index="1" unique_id=1106788365]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_font_sizes/font_size = 32

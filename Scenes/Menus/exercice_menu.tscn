@@ -57,3 +57,4 @@ layout_mode = 1
 
 [node name="ExerciceTimeAttack" parent="VBoxContainer/Container/ScrollContainer/MarginContainer/Content/ExercicesParent" index="3" unique_id=1212414789 instance=ExtResource("6_4hq6n")]
 layout_mode = 1
+normal_view_time = 1.5

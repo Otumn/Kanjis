@@ -23,7 +23,9 @@ func display_new_exercice():
 	error_parent.visible = false
 	var possible_exercices: Array[BaseExercice] = []
 	for e in exercices:
-		if SaveLogic.data.exercice_memory.has(e.exercice_name):
+		#if SaveLogic.data.exercice_memory.has(e.exercice_name):
+			#continue
+		if !e.used:
 			continue
 		match e.type:
 			BaseExercice.ExerciceType.WORD_AND_KANJI:

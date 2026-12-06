@@ -9,6 +9,7 @@ signal on_exercice_fail
 @onready var failure_parent: Control = $ResultsParent/FailureParent
 @onready var result_timer: Timer = $ResultsParent/ResultTimer
 
+@export var used:bool = true
 @export var exercice_name:String = "Exercice"
 @export var success_value: float = 0.1
 @export var success_timer: float = 1.0

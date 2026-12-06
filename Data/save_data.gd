@@ -8,7 +8,7 @@ extends Resource
 var general_elements: Array[int]
 var word_elements: Array[int]
 var kanji_elements: Array[int]
-var exo_memory_size: int = 2
+var exo_memory_size: int = 0
 var trained_memory_size: int = 5
 var days_diff_limit: int = 3
 var need_general_list_update: bool = false
