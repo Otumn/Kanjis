@@ -2,12 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://bffavgiv7icx2" path="res://Scenes/Exercices/base_exercice.tscn" id="1_utl3s"]
 [ext_resource type="Script" uid="uid://18rscurfknw4" path="res://Scenes/Exercices/exercice_draw_kanji.gd" id="2_57ov8"]
-[ext_resource type="Texture2D" uid="uid://yqrlmlami6hp" path="res://Sprites/Icons/Icon_Arrow_Down.png" id="3_22ln0"]
 [ext_resource type="PackedScene" uid="uid://dmmm3p7kqvux0" path="res://Scenes/UIComponents/drawing_board.tscn" id="3_hu7cb"]
 [ext_resource type="Texture2D" uid="uid://cj071lsqjtbtx" path="res://Sprites/Icons/T_DrawingBoard.png" id="4_hu7cb"]
+[ext_resource type="Texture2D" uid="uid://bi37binflxcqm" path="res://Sprites/Icons/Icon_Tick.png" id="5_hu7cb"]
 [ext_resource type="Texture2D" uid="uid://dbjqh6pb06vl" path="res://answer.png" id="5_unviv"]
+[ext_resource type="Texture2D" uid="uid://otjhl12xqmou" path="res://Sprites/Icons/Icon_Eraser.png" id="5_usmx5"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_utl3s"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8kg6k"]
 
 [node name="ExerciceDrawKanji" unique_id=1928140774 instance=ExtResource("1_utl3s")]
 script = ExtResource("2_57ov8")
@@ -78,7 +81,7 @@ grow_vertical = 2
 
 [node name="HSeparator" type="HSeparator" parent="VBoxContainer" index="0" unique_id=513873577]
 layout_mode = 2
-theme_override_constants/separation = 80
+theme_override_constants/separation = 45
 theme_override_styles/separator = SubResource("StyleBoxEmpty_utl3s")
 
 [node name="Label_Translation" type="Label" parent="VBoxContainer" index="1" unique_id=156582492]
@@ -87,12 +90,18 @@ theme_override_font_sizes/font_size = 24
 text = "TRANSLATION"
 horizontal_alignment = 1
 
-[node name="HSeparator2" type="HSeparator" parent="VBoxContainer" index="2" unique_id=742882963]
+[node name="Label_Clue" type="Label" parent="VBoxContainer" index="2" unique_id=400468206]
 layout_mode = 2
-theme_override_constants/separation = 75
+theme_override_font_sizes/font_size = 18
+text = "Clue"
+horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer" index="3" unique_id=742882963]
+layout_mode = 2
+theme_override_constants/separation = 25
 theme_override_styles/separator = SubResource("StyleBoxEmpty_utl3s")
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" index="3" unique_id=1137438773]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" index="4" unique_id=1137438773]
 custom_minimum_size = Vector2(0, 540)
 layout_mode = 2
 theme_override_constants/margin_left = 6
@@ -113,6 +122,7 @@ size_2d_override_stretch = true
 render_target_update_mode = 4
 
 [node name="DrawingBoard" parent="VBoxContainer/MarginContainer/Container_Drawing/Viewport_Drawing" index="0" unique_id=397725579 instance=ExtResource("3_hu7cb")]
+line_width = 13.0
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer" index="1" unique_id=1346768404]
 texture_filter = 1
@@ -120,17 +130,35 @@ layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("4_hu7cb")
 
-[node name="HSeparator3" type="HSeparator" parent="VBoxContainer" index="4" unique_id=1701115711]
+[node name="HSeparator3" type="HSeparator" parent="VBoxContainer" index="5" unique_id=1701115711]
 layout_mode = 2
-theme_override_constants/separation = 50
+theme_override_constants/separation = 35
 theme_override_styles/separator = SubResource("StyleBoxEmpty_utl3s")
 
-[node name="Btn_Validate" type="Button" parent="VBoxContainer" index="5" unique_id=446284160]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" index="6" unique_id=1618281135]
+layout_mode = 2
+alignment = 1
+
+[node name="Btn_Clear" type="Button" parent="VBoxContainer/HBoxContainer" index="0" unique_id=856945649]
 texture_filter = 1
 custom_minimum_size = Vector2(75, 75)
 layout_mode = 2
 size_flags_horizontal = 4
-icon = ExtResource("3_22ln0")
+icon = ExtResource("5_usmx5")
+icon_alignment = 1
+expand_icon = true
+
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/HBoxContainer" index="1" unique_id=1457167032]
+layout_mode = 2
+theme_override_constants/separation = 65
+theme_override_styles/separator = SubResource("StyleBoxEmpty_8kg6k")
+
+[node name="Btn_Validate" type="Button" parent="VBoxContainer/HBoxContainer" index="2" unique_id=446284160]
+texture_filter = 1
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+size_flags_horizontal = 4
+icon = ExtResource("5_hu7cb")
 icon_alignment = 1
 expand_icon = true
 
@@ -174,4 +202,5 @@ offset_bottom = 735.0
 mouse_filter = 2
 texture = ExtResource("4_hu7cb")
 
-[connection signal="button_down" from="VBoxContainer/Btn_Validate" to="." method="_on_btn_validate_button_down"]
+[connection signal="button_down" from="VBoxContainer/HBoxContainer/Btn_Clear" to="." method="_on_btn_clear_button_down"]
+[connection signal="button_down" from="VBoxContainer/HBoxContainer/Btn_Validate" to="." method="_on_btn_validate_button_down"]

@@ -6,22 +6,26 @@ extends Node2D
 
 @export var size: Vector2 = Vector2(540, 540)
 @export var point_distance: float = 1.0
+@export var line_width: float = 10.0
 
 var current_line: Line2D
 var listening_for_input: bool = false
 var is_drawing: bool = false
 var last_point: Vector2
 
+func _ready() -> void:
+	line_base.width = line_width
+
 func resize_board():
 	pass
 
 func _input(event: InputEvent) -> void:
 	if listening_for_input:
-		if event.is_action_pressed("touch"):
+		if is_input_start(event):
 			start_line()
 			add_point(event.position)
 			is_drawing = true
-		elif event.is_action_released("touch") && is_drawing:
+		elif is_input_end(event) && is_drawing:
 			is_drawing = false
 		elif event is InputEventMouseMotion && is_drawing:
 			if last_point.distance_to(event.position) > point_distance:
@@ -42,6 +46,22 @@ func add_point(pos: Vector2):
 func clear_lines():
 	for c in lines_parent.get_children():
 		c.queue_free()
+
+func is_input_start(event : InputEvent) -> bool:
+	if event.is_action_pressed("touch"):
+		return true
+	elif event == InputEventScreenTouch:
+		if !event.canceled:
+			return true
+	return false
+
+func is_input_end(event : InputEvent) -> bool:
+	if event.is_action_released("touch"):
+		return true
+	elif event == InputEventScreenTouch:
+		if event.canceled:
+			return true
+	return false
 
 func _on_background_mouse_entered() -> void:
 	listening_for_input = true

@@ -6,7 +6,7 @@
 
 [node name="Tabs_Button" type="Button" unique_id=1960416057]
 texture_filter = 1
-custom_minimum_size = Vector2(100, 100)
+custom_minimum_size = Vector2(65, 65)
 offset_right = 8.0
 offset_bottom = 8.0
 toggle_mode = true

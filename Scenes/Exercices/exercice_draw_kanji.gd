@@ -8,6 +8,7 @@ extends BaseExercice
 @onready var drawing_board: DrawingBoard = $VBoxContainer/MarginContainer/Container_Drawing/Viewport_Drawing/DrawingBoard
 @onready var texture_result_success: TextureRect = $ResultsParent/SuccessParent/Texture_ResultSuccess
 @onready var texture_result_failure: TextureRect = $ResultsParent/FailureParent/Texture_ResultFailure
+@onready var label_clue: Label = $VBoxContainer/Label_Clue
 
 @export var correct_color:Color = Color.GREEN
 @export var missed_color:Color = Color.BLUE
@@ -18,6 +19,7 @@ func setup_exercice():
 	var card = SaveLogic.data.elements[tested_card]
 	label_target_kanji.text = card.base_writing
 	label_translation.text = card.translation
+	label_clue.text = card.get_sorted_clue()
 	await RenderingServer.frame_post_draw
 	var test = viewport_answer.get_texture().get_image()
 	test.save_png("res://answer.png")
@@ -36,8 +38,10 @@ func _on_btn_validate_button_down() -> void:
 		fail_exercice()
 	drawing_board.clear_lines()
 
+func _on_btn_clear_button_down() -> void:
+	drawing_board.clear_lines()
+
 func analyse() -> float:
-	#TODO : try to pass these as arguments somehow? the loading doesn't work
 	var answer:Image = Image.new()
 	answer.load("res://answer.png")
 	var submit:Image = Image.new()
